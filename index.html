@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="LUKMANN SYSTEM — personal life RPG">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<title>LUKMANN SYSTEM</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#16243a;--line:#263954;--blue:#54a8ff;--cyan:#72e5f5;--muted:#91a4bd;--white:#edf5ff;--green:#54dfa4;--gold:#f6c969}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17365b 0,transparent 55%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:18px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}.brand{font-weight:900;letter-spacing:2px;font-size:14px}.online{font-size:10px;color:var(--green);letter-spacing:1.5px;border:1px solid #28664f;padding:6px 9px;border-radius:99px}
+.hero{background:linear-gradient(145deg,#142943,#0e1728 70%);border:1px solid #315174;border-radius:22px;padding:20px;box-shadow:0 16px 50px #0006;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #4c9df455;border-radius:50%;right:-85px;top:-95px;box-shadow:0 0 0 18px #4c9df411,0 0 0 38px #4c9df40a}
+.kicker{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:800}.player{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:10px 0 14px}.player h1{font-size:30px;line-height:1;margin:5px 0 7px;letter-spacing:1px}.rank{border:1px solid #4779a8;border-radius:9px;padding:7px 10px;color:#9fd0ff;font-size:12px;font-weight:800;white-space:nowrap}.level{font-size:18px;font-weight:800;color:var(--blue)}.muted{color:var(--muted)}.xp-head{display:flex;justify-content:space-between;font-size:12px;color:#b7c8dc;margin-bottom:7px}.bar{height:9px;background:#26374d;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#3989f4,#75e8f5);border-radius:99px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}.stat{padding:13px 12px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat b{display:block;font-size:23px;margin-top:5px}.stat span{font-size:11px;color:var(--blue)}
+.panel{padding:16px;margin-top:13px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-head h2{font-size:14px;letter-spacing:1.2px;margin:0}.tag{font-size:10px;color:var(--cyan);background:#18334a;padding:5px 8px;border-radius:99px}
+.quest{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #203149}.quest:first-of-type{border-top:0}.check{width:23px;height:23px;border:1px solid #53708f;border-radius:7px;background:#0d1726;color:#06121d;flex:none;display:grid;place-items:center;font-weight:900}.quest.done .check{background:var(--green);border-color:var(--green)}.qtext{flex:1;min-width:0}.qtext b{font-size:13px;display:block}.qtext small{color:var(--muted);font-size:11px}.quest.done .qtext b{text-decoration:line-through;color:#7f95ad}.xp{font-size:11px;color:var(--gold);white-space:nowrap}
+button,input,select{font:inherit}button{cursor:pointer}.primary{border:0;border-radius:11px;background:linear-gradient(90deg,#347fe6,#4eb5e9);color:#061322;font-weight:850;padding:11px 14px}.secondary{border:1px solid #35506f;background:#142238;color:#cfe3fa;border-radius:10px;padding:9px 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.addform{display:flex;gap:8px;margin-top:12px}.addform input{min-width:0;flex:1}.field{background:#0b1422;border:1px solid #30445e;color:var(--white);border-radius:10px;padding:11px;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.attribute{background:#0c1625;border-radius:12px;padding:11px}.attribute div{display:flex;justify-content:space-between;font-size:12px}.attribute strong{color:#9fd0ff}.attribute .bar{height:5px;margin-top:8px}
+.notice{font-size:11px;line-height:1.5;color:var(--muted);margin-top:14px;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d8f3ff;color:#061322;padding:10px 16px;border-radius:99px;font-weight:800;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(min-width:600px){.app{padding-top:28px}.hero{padding:25px}.player h1{font-size:36px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand">◈ LUKMANN SYSTEM</div><div class="online">● SYSTEM ONLINE</div></header>
+  <section class="hero">
+    <div class="kicker">PLAYER STATUS WINDOW</div>
+    <div class="player"><div><div class="muted" style="font-size:11px">WELCOME BACK, HUNTER</div><h1 id="playerName">LUKMANN</h1><div class="level">LEVEL <span id="level">01</span></div></div><div class="rank" id="rank">E-RANK HUNTER</div></div>
+    <div class="xp-head"><span>EXPERIENCE POINTS</span><b id="xpText">0 / 100 EXP</b></div><div class="bar"><div class="fill" id="xpBar"></div></div>
+  </section>
+  <section class="stats">
+    <div class="stat"><small>TOTAL EXP</small><b id="totalXp">0</b><span>✦ earned</span></div>
+    <div class="stat"><small>QUEST DONE</small><b id="doneCount">0</b><span>✓ completed</span></div>
+    <div class="stat"><small>STREAK</small><b id="streak">0</b><span>◈ active days</span></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>⚔ DAILY QUEST</h2><span class="tag" id="today"></span></div>
+    <div id="questList"></div>
+    <form class="addform" id="addForm"><input class="field" id="newQuest" maxlength="70" placeholder="Tambah quest pribadi..." required><button class="primary" type="submit">＋</button></form>
+    <div class="notice" style="text-align:left">Selesaikan quest untuk mendapatkan EXP. Quest bawaan akan direset setiap hari; quest tambahan tersimpan untuk hari ini.</div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>◈ ATTRIBUTE STATUS</h2><span class="tag">GROWTH</span></div>
+    <div class="grid2" id="attributes"></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>⌁ SYSTEM CONTROL</h2></div>
+    <div class="actions"><button class="secondary" id="resetBtn">Reset progres</button><button class="secondary" id="exportBtn">Export data</button><button class="secondary" id="installBtn" hidden>Install app</button></div>
+    <div class="notice" style="text-align:left">Data disimpan di perangkat ini (local storage). Jika data browser dihapus atau berpindah perangkat, progres dapat hilang. Gunakan Export Data untuk membuat cadangan.</div>
+  </section>
+  <div class="notice">YOUR LIFE. YOUR QUEST. YOUR LEVEL. <br>Build yourself, one quest at a time.</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='lukmann-system-v1';
+const defaults=[
+ ['Bangun dan rapikan tempat tidur','DISCIPLINE',10],
+ ['Belajar skill selama 20 menit','INTELLIGENCE',15],
+ ['Aktivitas fisik ringan 10–20 menit','STRENGTH',15],
+ ['Baca atau refleksi selama 10 menit','INTELLIGENCE',10],
+ ['Lakukan satu hal yang selama ini ditunda','CONFIDENCE',15]
+];
+const attrNames=['STRENGTH','INTELLIGENCE','DISCIPLINE','CONFIDENCE','FINANCE','SOCIAL'];
+let data, installPrompt=null;
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+function fresh(){return {xp:0,done:0,streak:0,lastActive:null,history:[],attrs:Object.fromEntries(attrNames.map(x=>[x,1])),day:todayKey(),quests:defaults.map((q,i)=>({id:'d'+i,title:q[0],attr:q[1],xp:q[2],done:false,custom:false}))}}
+function load(){try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}if(data.day!==todayKey()){data.day=todayKey();data.quests=defaults.map((q,i)=>({id:'d'+i,title:q[0],attr:q[1],xp:q[2],done:false,custom:false}));save()} }
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function level(){return Math.floor(data.xp/100)+1}
+function rank(){let l=level();return l>=31?'S':l>=21?'A':l>=13?'B':l>=8?'C':l>=4?'D':'E'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+function complete(id){let q=data.quests.find(x=>x.id===id);if(!q||q.done)return;q.done=true;data.xp+=q.xp;data.done++;data.attrs[q.attr]=Math.min(99,(data.attrs[q.attr]||1)+1);let d=todayKey();if(data.lastActive!==d){let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.toLocaleDateString('en-CA');data.streak=data.lastActive===yesterday?data.streak+1:1;data.lastActive=d}data.history.push({date:d,xp:q.xp});save();toast('QUEST COMPLETE  +'+q.xp+' EXP')}
+function render(){document.getElementById('level').textContent=String(level()).padStart(2,'0');document.getElementById('rank').textContent=rank()+'-RANK HUNTER';document.getElementById('xpText').textContent=(data.xp%100)+' / 100 EXP';document.getElementById('xpBar').style.width=(data.xp%100)+'%';document.getElementById('totalXp').textContent=data.xp;document.getElementById('doneCount').textContent=data.done;document.getElementById('streak').textContent=data.streak;document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'});document.getElementById('questList').innerHTML=data.quests.map(q=>`<div class="quest ${q.done?'done':''}"><button class="check" aria-label="Selesaikan quest" data-id="${q.id}" ${q.done?'disabled':''}>${q.done?'✓':''}</button><div class="qtext"><b>${esc(q.title)}</b><small>${q.attr} ATTRIBUTE</small></div><span class="xp">+${q.xp} EXP</span></div>`).join('');document.getElementById('attributes').innerHTML=attrNames.map(a=>`<div class="attribute"><div><span>${a}</span><strong>${data.attrs[a]||1}</strong></div><div class="bar"><div class="fill" style="width:${Math.min(100,(data.attrs[a]||1)*5)}%"></div></div></div>`).join('')}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('questList').addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(b)complete(b.dataset.id)});
+document.getElementById('addForm').addEventListener('submit',e=>{e.preventDefault();let v=document.getElementById('newQuest').value.trim();if(!v)return;data.quests.push({id:'c'+Date.now(),title:v,attr:'DISCIPLINE',xp:10,done:false,custom:true});document.getElementById('newQuest').value='';save();toast('QUEST ADDED')});
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Yakin ingin menghapus seluruh progres? Tindakan ini tidak bisa dibatalkan.')){data=fresh();save();toast('PROGRESS RESET')}};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lukmann-system-backup.json';a.click();URL.revokeObjectURL(a.href)};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;let b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;b.hidden=true}});
+load();render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
